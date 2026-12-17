@@ -12,7 +12,7 @@ O Flock oferece dois tipos de formulários públicos que qualquer pessoa pode pr
 
 <CardGroup cols={2}>
   <Card title="Link público de cadastro" icon="user-plus">
-    Permite que um visitante ou novo membro preencha seus dados e se torne um **cadastro de membro** direto no módulo Membros.
+    Permite que um visitante ou novo membro envie seus dados. A secretaria **aprova** o cadastro no módulo Membros antes de ele virar membro.
   </Card>
 
   <Card title="Link público de integração" icon="arrow-right-to-bracket">
@@ -24,7 +24,7 @@ O Flock oferece dois tipos de formulários públicos que qualquer pessoa pode pr
 
 ## Link público de cadastro
 
-O link público de cadastro é feito para o autocadastro de novos membros. Quando alguém preenche o formulário, o Flock cria um cadastro completo de membro para essa pessoa, ativo e visível imediatamente no módulo Membros.
+O link público de cadastro é feito para o autocadastro de novos membros. Quando alguém preenche o formulário, o Flock guarda o cadastro em **Cadastros pendentes**. Um Administrador ou Editor revisa e aprova; só então a pessoa vira membro ativo no módulo Membros.
 
 **Como funciona:**
 
@@ -32,8 +32,9 @@ O link público de cadastro é feito para o autocadastro de novos membros. Quand
 - Sua igreja tem uma URL única de cadastro contendo um token seguro (por exemplo, `.../public/register/<token>`).
 - Você compartilha essa URL via WhatsApp, e-mail, QR code em um cartão impresso ou em qualquer outro lugar.
 - O visitante abre o link em qualquer navegador — sem app para instalar ou conta para criar.
-- Ele preenche o cadastro operacional (pessoais, família, contato, endereço e recebimento). **Não** escolhe congregação no formulário — o membro nasce na congregação definida no link. Também pode marcar ministérios dessa mesma congregação. **Não** há questionário eclesiástico neste formulário — esse bloco fica no funil de Integração.
-- A submissão respeita o limite de membros do seu plano: se o limite já foi atingido, o formulário é bloqueado e o visitante é orientado a entrar em contato com a administração da igreja.
+- Ele preenche o cadastro operacional (pessoais, família, contato, endereço e recebimento). **Não** escolhe congregação no formulário — o membro será criado na congregação definida no link. Também pode marcar ministérios dessa mesma congregação. **Não** há questionário eclesiástico neste formulário — esse bloco fica no funil de Integração.
+- Ao enviar, o visitante vê **Cadastro enviado!** e é avisado de que a secretaria vai revisar. O envio **não** consome o limite de membros do plano; ele só conta quando o cadastro é aprovado.
+- Cada envio conta no **máximo de usos** do link. Há também um teto de 200 cadastros aguardando aprovação por igreja; acima disso o formulário pede para tentar mais tarde.
 
 **Onde encontrar:**<br />Em **Membros**, use **Links** / **Links de Autocadastro**. No celular, o mesmo botão aparece no topo da lista (rótulo curto **Links**).
 
@@ -78,9 +79,21 @@ Se um link for compartilhado por engano em um canal indevido ou você suspeitar 
 
 As submissões de formulários públicos aparecem **imediatamente** no módulo respectivo assim que são aceitas:
 
-- **Submissões de cadastro** → aparecem em **Membros** como membros ativos
-- **Submissões de integração** → aparecem em **Integração** como integrantes com status **Em andamento**
+- **Submissões de cadastro** → aparecem em **Membros → Pendentes** até serem aprovadas; depois de aprovadas, viram membros ativos
+- **Submissões de integração** → aparecem **imediatamente** em **Integração** como integrantes com status **Em andamento**
+
+## Aprovando cadastros pendentes
+
+Administradores e Editores veem o botão **Pendentes** no topo de **Membros**, com o número de cadastros aguardando. O mesmo número aparece ao lado de **Membros** no menu. Leitores não veem a fila.
+
+Para cada cadastro você pode:
+
+- **Aprovar** — cria o membro ativo. Se o plano estiver no limite de membros, a aprovação é bloqueada com um aviso e o cadastro continua pendente.
+- **Editar e aprovar** — abre o formulário para corrigir dados antes de aprovar.
+- **Rejeitar** — exclui os dados enviados. A ação fica registrada na auditoria.
+
+As decisões de aprovar e rejeitar aparecem em **Configurações → Auditoria**.
 
 <Note>
-  Não há fila de moderação para submissões de formulários públicos — os cadastros são criados diretamente. Se preferir revisar as submissões antes que se tornem membros plenos, o funil de integração é o caminho melhor, já que integrantes exigem conversão manual para virarem membros.
+  A aprovação vale para os links de **cadastro** (novos e já existentes). Os links de **integração** continuam criando o integrante direto no funil.
 </Note>
